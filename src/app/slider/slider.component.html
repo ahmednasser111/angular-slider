@@ -1,0 +1,16 @@
+<div class="slider">
+  <img [src]="current.image" class="slide-img" />
+
+  <button class="btn prev" (click)="prev()">&#8592;</button>
+  <button class="btn next" (click)="next()">&#8594;</button>
+</div>
+
+<div class="dots">
+  @for (slide of slides; track slide.id; let i = $index) {
+    <button
+      class="dot"
+      [class.active]="i === currentIdx"
+      (click)="goTo(i)">
+    </button>
+  }
+</div>
